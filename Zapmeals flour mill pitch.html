@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zap Meals — High Protein Atta Partnership</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --brown: #6B3E26;
+    --brown-dark: #4A2A18;
+    --brown-light: #8B5A3C;
+    --brown-pale: #F5EDE6;
+    --brown-border: #D4B5A0;
+    --black: #111111;
+    --text: #222222;
+    --muted: #777777;
+    --light: #F9F6F3;
+    --white: #FFFFFF;
+    --green: #2E6B3E;
+    --green-bg: #EDF5F0;
+    --red: #B03A2E;
+    --red-bg: #FDF0EF;
+    --border: #E8E0D8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--white);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* TOPBAR */
+  .topbar {
+    background: var(--brown);
+    color: #fff;
+    text-align: center;
+    padding: 12px 24px;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    font-family: 'DM Mono', monospace;
+    text-transform: uppercase;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 80px 24px 72px;
+    text-align: center;
+    max-width: 820px;
+    margin: 0 auto;
+  }
+
+  .hero .eyebrow {
+    display: inline-block;
+    background: var(--brown-pale);
+    color: var(--brown);
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-family: 'DM Mono', monospace;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 2px;
+    margin-bottom: 32px;
+    border: 1px solid var(--brown-border);
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 6vw, 68px);
+    font-weight: 900;
+    line-height: 1.08;
+    color: var(--black);
+    margin-bottom: 28px;
+    letter-spacing: -1px;
+  }
+
+  .hero h1 .accent {
+    color: var(--brown);
+    font-style: italic;
+  }
+
+  .hero .hook {
+    font-size: clamp(17px, 2.2vw, 20px);
+    color: var(--muted);
+    max-width: 600px;
+    margin: 0 auto 48px;
+    line-height: 1.75;
+  }
+
+  .hero .hook strong { color: var(--brown); font-weight: 600; }
+
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .hero-stat {
+    flex: 1;
+    padding: 24px 16px;
+    border-right: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .hero-stat:last-child { border-right: none; }
+
+  .hero-stat .val {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--brown);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .hero-stat .lbl {
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* SECTION */
+  .section {
+    padding: 80px 24px;
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--brown);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 46px);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--black);
+    margin-bottom: 48px;
+  }
+
+  .section-title em { font-style: italic; color: var(--brown); }
+
+  /* BRANDS ROW */
+  .brands-intro {
+    background: var(--light);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 60px 24px;
+    text-align: center;
+  }
+
+  .brands-intro .label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 32px;
+  }
+
+  .brands-intro .heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 3.5vw, 36px);
+    font-weight: 700;
+    color: var(--black);
+    max-width: 700px;
+    margin: 0 auto 40px;
+    line-height: 1.3;
+  }
+
+  .brands-intro .heading em { color: var(--brown); font-style: italic; }
+
+  .brand-cards {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    max-width: 900px;
+    margin: 0 auto 32px;
+  }
+
+  .brand-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 24px;
+    width: 240px;
+    text-align: left;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .brand-card img {
+    width: 100%;
+    height: 140px;
+    object-fit: contain;
+    background: #f8f8f8;
+    border-radius: 2px;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .brand-card .brand-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--black);
+    margin-bottom: 4px;
+  }
+
+  .brand-card .brand-price {
+    font-family: 'DM Mono', monospace;
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--brown);
+    margin-bottom: 4px;
+  }
+
+  .brand-card .brand-note {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .brand-card .launch-tag {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: var(--red-bg);
+    color: var(--red);
+    font-size: 10px;
+    letter-spacing: 1px;
+    font-family: 'DM Mono', monospace;
+    padding: 3px 8px;
+    border-radius: 2px;
+    text-transform: uppercase;
+  }
+
+  .brands-note {
+    background: #fff8f0;
+    border: 1px solid #e8d5c0;
+    border-left: 3px solid var(--brown);
+    padding: 18px 24px;
+    border-radius: 0 4px 4px 0;
+    font-size: 15px;
+    color: var(--text);
+    max-width: 760px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  .brands-note strong { color: var(--brown); }
+
+  /* COMPARISON TABLE */
+  .compare-wrap {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .compare-head {
+    display: grid;
+    grid-template-columns: 2.2fr 1fr 1.1fr;
+    background: var(--light);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .compare-head div {
+    padding: 16px 24px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+  }
+
+  .compare-head div:last-child {
+    color: var(--brown);
+    background: var(--brown-pale);
+  }
+
+  .compare-row {
+    display: grid;
+    grid-template-columns: 2.2fr 1fr 1.1fr;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .compare-row:last-child { border-bottom: none; }
+
+  .compare-row div {
+    padding: 16px 24px;
+    font-size: 15px;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    border-right: 1px solid var(--border);
+  }
+
+  .compare-row div:last-child {
+    border-right: none;
+    background: #fdf9f5;
+    font-weight: 600;
+  }
+
+  .compare-row div:first-child { font-weight: 500; color: var(--black); }
+
+  .bad { color: var(--red) !important; }
+  .good { color: var(--green) !important; }
+  .brown { color: var(--brown) !important; font-size: 17px !important; }
+
+  /* PROFIT SECTION */
+  .profit-block {
+    background: var(--light);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 56px 48px;
+    margin-top: 56px;
+    position: relative;
+  }
+
+  .profit-block .ptitle {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 3.5vw, 40px);
+    font-weight: 700;
+    color: var(--black);
+    margin-bottom: 6px;
+  }
+
+  .profit-block .psub {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 40px;
+  }
+
+  .profit-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 32px;
+  }
+
+  .profit-box {
+    background: var(--white);
+    padding: 28px 24px;
+    text-align: center;
+  }
+
+  .profit-box .pval {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .pval.green { color: var(--green); }
+  .pval.brown { color: var(--brown) !important; font-size: 34px !important; }
+  .pval.black { color: var(--black); }
+
+  .profit-box .pdesc {
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .profit-note {
+    background: var(--green-bg);
+    border-left: 3px solid var(--green);
+    padding: 20px 24px;
+    border-radius: 0 4px 4px 0;
+    font-size: 15px;
+    color: var(--text);
+    line-height: 1.75;
+  }
+
+  .profit-note strong { color: var(--green); }
+
+  /* TREND BARS */
+  .bar-section {
+    margin-top: 56px;
+    padding: 36px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--white);
+  }
+
+  .bar-section h4 {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .bar-lbl {
+    font-size: 13px;
+    color: var(--text);
+    width: 220px;
+    flex-shrink: 0;
+  }
+
+  .bar-track {
+    flex: 1;
+    height: 8px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    animation: growBar 1.5s ease forwards;
+  }
+
+  @keyframes growBar {
+    from { width: 0 !important; }
+  }
+
+  .bar-val {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--brown);
+    width: 70px;
+    text-align: right;
+    flex-shrink: 0;
+    font-weight: 500;
+  }
+
+  /* WHY ZAP */
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+  }
+
+  .why-card {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 32px;
+    background: var(--white);
+    transition: border-color 0.25s, box-shadow 0.25s;
+  }
+
+  .why-card:hover {
+    border-color: var(--brown-border);
+    box-shadow: 0 2px 16px rgba(107,62,38,0.06);
+  }
+
+  .why-card .num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--brown);
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+  }
+
+  .why-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--black);
+  }
+
+  .why-card p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  /* OFFER */
+  .offer-wrap {
+    background: var(--brown);
+    border-radius: 4px;
+    padding: 60px 48px;
+    color: #fff;
+  }
+
+  .offer-wrap .section-label { color: rgba(255,255,255,0.5); }
+
+  .offer-wrap .section-title {
+    color: #fff;
+    margin-bottom: 16px;
+  }
+
+  .offer-wrap .section-title em { color: #F5D5BC; }
+
+  .offer-sub {
+    color: rgba(255,255,255,0.6);
+    font-size: 15px;
+    margin-bottom: 48px;
+    max-width: 520px;
+  }
+
+  .offer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+
+  .offer-item {
+    border-left: 2px solid rgba(255,255,255,0.2);
+    padding-left: 20px;
+  }
+
+  .offer-item .ol { font-size: 11px; color: rgba(255,255,255,0.5); letter-spacing: 2px; text-transform: uppercase; font-family: 'DM Mono', monospace; margin-bottom: 8px; }
+  .offer-item .ov { font-family: 'Playfair Display', serif; font-size: 24px; color: #fff; margin-bottom: 4px; }
+  .offer-item .on { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.5; }
+
+  /* CTA */
+  .cta-btn {
+    display: inline-block;
+    background: #fff;
+    color: var(--brown);
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+    padding: 16px 40px;
+    border-radius: 2px;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: background 0.2s, transform 0.2s;
+    border: 2px solid #fff;
+  }
+
+  .cta-btn:hover { background: var(--brown-pale); transform: translateY(-2px); }
+
+  .cta-ghost {
+    display: inline-block;
+    background: transparent;
+    color: rgba(255,255,255,0.7);
+    font-weight: 500;
+    font-size: 15px;
+    padding: 16px 32px;
+    border-radius: 2px;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.3);
+    margin-left: 16px;
+    transition: background 0.2s;
+  }
+
+  .cta-ghost:hover { background: rgba(255,255,255,0.08); }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 1px;
+    background: var(--light);
+  }
+
+  /* ANIMATE IN */
+  .fade-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media(max-width:640px) {
+    .compare-head div, .compare-row div { padding: 12px 14px; font-size: 13px; }
+    .offer-wrap { padding: 40px 24px; }
+    .profit-block { padding: 36px 24px; }
+    .hero-stats { flex-direction: column; }
+    .hero-stat { border-right: none; border-bottom: 1px solid var(--border); }
+    .hero-stat:last-child { border-bottom: none; }
+    .brand-cards { flex-direction: column; align-items: center; }
+    .cta-ghost { margin-left: 0; margin-top: 12px; display: block; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">Zap Meals · Confidential B2B Partner Proposal · 2025</div>
+
+<!-- HERO -->
+<div style="background: var(--light); border-bottom: 1px solid var(--border); padding: 80px 24px 72px;">
+  <div style="max-width: 820px; margin: 0 auto; text-align: center;" class="fade-in">
+    <div class="hero .eyebrow" style="display:inline-block; background:var(--brown-pale); color:var(--brown); font-size:12px; letter-spacing:2px; font-family:'DM Mono',monospace; text-transform:uppercase; padding:6px 18px; border-radius:2px; margin-bottom:32px; border:1px solid var(--brown-border);">Exclusive Partner Pitch · Ingredient Supply</div>
+    <h1 style="font-family:'Playfair Display',serif; font-size:clamp(36px,6vw,68px); font-weight:900; line-height:1.08; color:var(--black); margin-bottom:28px; letter-spacing:-1px;">
+      Aashirvaad already launched.<br><span style="color:var(--brown); font-style:italic;">Will you be next — or last?</span>
+    </h1>
+    <p style="font-size:clamp(16px,2.2vw,20px); color:var(--muted); max-width:600px; margin:0 auto 48px; line-height:1.75;">
+      India's biggest atta brands are racing into high-protein. We give regional mills the <strong style="color:var(--brown);">exact same ingredient</strong> — so you can launch your own High Protein Atta <strong style="color:var(--brown);">this month</strong>, at 2–3× your current margin.
+    </p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="val">73%</div>
+        <div class="lbl">Indians Protein Deficient</div>
+      </div>
+      <div class="hero-stat">
+        <div class="val">₹8,000Cr</div>
+        <div class="lbl">Premium Atta Market</div>
+      </div>
+      <div class="hero-stat">
+        <div class="val">+31%</div>
+        <div class="lbl">High Protein Atta Growth</div>
+      </div>
+      <div class="hero-stat">
+        <div class="val">0</div>
+        <div class="lbl">Machine Changes Needed</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BRAND PROOF SECTION -->
+<div class="brands-intro fade-in">
+  <div class="label">Market Signal — The Big Brands Have Moved</div>
+  <div class="heading">
+    ITC, Pillsbury & Fortune have <em>already launched</em><br>high-protein atta. Here's what they're charging.
+  </div>
+
+  <div class="brand-cards">
+    <!-- Aashirvaad -->
+    <div class="brand-card">
+      <div class="launch-tag">Sep 2025</div>
+      <div style="width:100%; height:140px; background:var(--brown-pale); display:flex; flex-direction:column; align-items:center; justify-content:center; border-radius:2px; margin-bottom:16px; border:1px solid var(--brown-border); gap:8px;">
+        <div style="font-family:'Playfair Display',serif; font-size:18px; font-weight:700; color:var(--brown);">Aashirvaad</div>
+        <div style="font-family:'DM Mono',monospace; font-size:10px; letter-spacing:2px; color:var(--brown-light); text-transform:uppercase;">High Protein Atta</div>
+        <div style="font-size:11px; color:var(--brown-light);">by ITC</div>
+      </div>
+      <div class="brand-name">Aashirvaad — ITC</div>
+      <div class="brand-price">₹80–86 / kg</div>
+      <div class="brand-note">15g protein per 100g. Launched Sept 2025 on all major e-commerce. 1kg & 5kg SKUs.</div>
+    </div>
+
+    <!-- Pillsbury -->
+    <div class="brand-card">
+      <div class="launch-tag">Active</div>
+      <div style="width:100%; height:140px; background:#EEF2FF; display:flex; flex-direction:column; align-items:center; justify-content:center; border-radius:2px; margin-bottom:16px; border:1px solid #C7D2F0; gap:8px;">
+        <div style="font-family:'Playfair Display',serif; font-size:18px; font-weight:700; color:#2A3E9E;">Pillsbury</div>
+        <div style="font-family:'DM Mono',monospace; font-size:10px; letter-spacing:2px; color:#4A5DB5; text-transform:uppercase;">Protein Atta</div>
+        <div style="font-size:11px; color:#4A5DB5;">by General Mills</div>
+      </div>
+      <div class="brand-name">Pillsbury — General Mills</div>
+      <div class="brand-price">₹75–95 / kg</div>
+      <div class="brand-note">Organic & high-fibre protein atta. Pan-India modern trade presence.</div>
+    </div>
+
+    <!-- Fortune -->
+    <div class="brand-card">
+      <div class="launch-tag">Active</div>
+      <div style="width:100%; height:140px; background:#FFF8E6; display:flex; flex-direction:column; align-items:center; justify-content:center; border-radius:2px; margin-bottom:16px; border:1px solid #E8D5A0; gap:8px;">
+        <div style="font-family:'Playfair Display',serif; font-size:18px; font-weight:700; color:#7A5200;">Fortune</div>
+        <div style="font-family:'DM Mono',monospace; font-size:10px; letter-spacing:2px; color:#AA7A00; text-transform:uppercase;">Premium Atta</div>
+        <div style="font-size:11px; color:#AA7A00;">by Adani Wilmar</div>
+      </div>
+      <div class="brand-name">Fortune — Adani Wilmar</div>
+      <div class="brand-price">₹65–80 / kg</div>
+      <div class="brand-note">High protein premium variant. Available across kirana and modern trade nationally.</div>
+    </div>
+  </div>
+
+  <div class="brands-note">
+    <strong>The window is open — but closing fast.</strong> These brands are spending crores on marketing to educate consumers about high-protein atta. Every rupee they spend builds demand that regional branded mills can capture — <strong>if you have the product on the shelf in time.</strong>
+  </div>
+</div>
+
+<!-- COMPARISON TABLE -->
+<div class="section fade-in">
+  <div class="section-label">The Numbers</div>
+  <div class="section-title">What changes when you add<br><em>our premix to your atta.</em></div>
+
+  <div class="compare-wrap">
+    <div class="compare-head">
+      <div>Parameter</div>
+      <div>Regular Atta (Current)</div>
+      <div>High Protein Atta + Zap Premix</div>
+    </div>
+    <div class="compare-row">
+      <div>Protein per 100g</div>
+      <div class="bad">~11g</div>
+      <div class="good">~22–25g ↑</div>
+    </div>
+    <div class="compare-row">
+      <div>Consumer retail price / kg</div>
+      <div>₹38–48</div>
+      <div class="good">₹95–120 ↑</div>
+    </div>
+    <div class="compare-row">
+      <div>Your production cost / kg</div>
+      <div>₹28–34</div>
+      <div>₹28–34 + ₹45 premix*</div>
+    </div>
+    <div class="compare-row">
+      <div>Your gross margin / kg</div>
+      <div class="bad">₹6–14</div>
+      <div class="brown">₹22–40 (+2.5×) ↑</div>
+    </div>
+    <div class="compare-row">
+      <div>Consumer loyalty</div>
+      <div>Price-driven, low repeat</div>
+      <div class="good">Outcome-driven, high repeat</div>
+    </div>
+    <div class="compare-row">
+      <div>Modern trade shelf eligibility</div>
+      <div class="bad">Competing on price only</div>
+      <div class="good">Premium segment access ✓</div>
+    </div>
+    <div class="compare-row">
+      <div>Machine / process changes</div>
+      <div>—</div>
+      <div class="good">Zero. Blends at mixing stage ✓</div>
+    </div>
+    <div class="compare-row">
+      <div>Time to launch your new SKU</div>
+      <div>—</div>
+      <div class="good">2–3 weeks from first order ✓</div>
+    </div>
+  </div>
+  <p style="font-size:12px; color:var(--muted); margin-top:12px; font-family:'DM Mono',monospace;">*Wholesale premix pricing to mill partner — exact rates shared on call. Indicative only.</p>
+
+  <!-- PROFIT BLOCK -->
+  <div class="profit-block fade-in">
+    <div class="ptitle">What this puts in your pocket.</div>
+    <div class="psub">Based on a mill producing 50 tonnes of atta per month — just 30% shifted to High Protein SKU</div>
+
+    <div class="profit-grid">
+      <div class="profit-box">
+        <div class="pval black">15,000 kg</div>
+        <div class="pdesc">Monthly HP Atta Volume (30%)</div>
+      </div>
+      <div class="profit-box">
+        <div class="pval black">₹40–48/kg</div>
+        <div class="pdesc">What you earn now</div>
+      </div>
+      <div class="profit-box">
+        <div class="pval brown">₹95–120/kg</div>
+        <div class="pdesc">What you earn with HP Atta</div>
+      </div>
+      <div class="profit-box">
+        <div class="pval green">+₹2.25–3.9L</div>
+        <div class="pdesc">Extra profit per month</div>
+      </div>
+    </div>
+
+    <div class="profit-note">
+      <strong>That's ₹27–47 lakh in additional annual profit</strong> — from the same mill, same machinery, same team. Just one new SKU. And that's at only 30% volume shift. Scale to 60%? Double those numbers.
+    </div>
+  </div>
+
+  <!-- BARS -->
+  <div class="bar-section fade-in">
+    <h4>Premium atta segment — year-on-year growth comparison</h4>
+    <div class="bar-row">
+      <div class="bar-lbl">Regular commodity atta</div>
+      <div class="bar-track"><div class="bar-fill" style="width:15%; background:#ccc;"></div></div>
+      <div class="bar-val">+4% YoY</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-lbl">Multigrain / specialty atta</div>
+      <div class="bar-track"><div class="bar-fill" style="width:55%; background:#8BAF6A;"></div></div>
+      <div class="bar-val">+18% YoY</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-lbl">High protein atta</div>
+      <div class="bar-track"><div class="bar-fill" style="width:95%; background:var(--brown);"></div></div>
+      <div class="bar-val">+31% YoY</div>
+    </div>
+  </div>
+</div>
+
+<!-- WHY ZAP -->
+<div style="background:var(--light); border-top:1px solid var(--border); border-bottom:1px solid var(--border); padding:80px 24px;">
+  <div style="max-width:1080px; margin:0 auto;" class="fade-in">
+    <div class="section-label">Why Zap Meals</div>
+    <div class="section-title">We're not a vendor.<br><em>We're your silent R&D partner.</em></div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="num">01 — Product</div>
+        <h3>Clean plant protein. Consumer tested.</h3>
+        <p>Our premix is made from high-quality plant protein sources — no artificial fillers, no aftertaste. Already validated by real consumers through our D2C brand. Taste and roti texture: approved.</p>
+      </div>
+      <div class="why-card">
+        <div class="num">02 — Ease</div>
+        <h3>Zero process disruption.</h3>
+        <p>Blend at 5–8% ratio during your existing mixing stage. No new equipment, no new line, no new workforce. We provide the exact protocol, blend ratio, and nutritional label data — ready to print.</p>
+      </div>
+      <div class="why-card">
+        <div class="num">03 — Brand</div>
+        <h3>Your brand. Your shelf. Your SKU.</h3>
+        <p>You launch under your own brand name. We stay behind the scenes as your ingredient partner. Or carry a "Powered by Zap Meals" seal optionally — for added consumer trust on pack.</p>
+      </div>
+      <div class="why-card">
+        <div class="num">04 — Support</div>
+        <h3>Full launch support included.</h3>
+        <p>Nutritional claims, FSSAI compliance guidance, packaging copy, and positioning — all included. You don't need to hire a new team. We act as one for you through launch.</p>
+      </div>
+      <div class="why-card">
+        <div class="num">05 — Risk</div>
+        <h3>Start with just 25 kg.</h3>
+        <p>No large upfront commitment. Trial order of 25–50 kg. Test in your own atta. Validate taste, texture, consumer feedback — before scaling. We'll even send a 2 kg free sample first.</p>
+      </div>
+      <div class="why-card">
+        <div class="num">06 — Timing</div>
+        <h3>First mover owns the shelf.</h3>
+        <p>High protein atta is still open in most regional markets. The mill that launches first owns retailer relationships and consumer recall in their city. ITC has Delhi. Your city is still available.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- OFFER -->
+<div class="section fade-in">
+  <div class="offer-wrap">
+    <div class="section-label" style="color:rgba(255,255,255,0.5);">The Offer</div>
+    <div class="section-title" style="color:#fff; margin-bottom:12px;">What we're putting on the table<br><em style="color:#F5D5BC;">for our launch partners.</em></div>
+    <p class="offer-sub">We're onboarding a select group of regional flour mills in Delhi NCR, Haryana & Madhya Pradesh as our first ingredient supply partners.</p>
+
+    <div class="offer-grid">
+      <div class="offer-item">
+        <div class="ol">Free Sample</div>
+        <div class="ov">2 kg trial</div>
+        <div class="on">Test in your atta before any commitment.</div>
+      </div>
+      <div class="offer-item">
+        <div class="ol">Minimum Order</div>
+        <div class="ov">25–50 kg</div>
+        <div class="on">Low barrier. Scale only when you're ready.</div>
+      </div>
+      <div class="offer-item">
+        <div class="ol">What You Receive</div>
+        <div class="ov">Premix + Protocol</div>
+        <div class="on">Blend ratio, nutritional data & label copy included.</div>
+      </div>
+      <div class="offer-item">
+        <div class="ol">Launch Timeline</div>
+        <div class="ov">2–3 weeks</div>
+        <div class="on">From first order to your SKU on shelf.</div>
+      </div>
+    </div>
+
+    <div style="border-top: 1px solid rgba(255,255,255,0.15); padding-top:36px; margin-top:8px;">
+
+      <!-- CONTACT CARD -->
+      <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); border-radius:4px; padding:32px 36px; margin-bottom:32px; display:flex; flex-wrap:wrap; gap:32px; align-items:center;">
+        <div>
+          <div style="font-family:'DM Mono',monospace; font-size:10px; letter-spacing:2px; color:rgba(255,255,255,0.45); text-transform:uppercase; margin-bottom:8px;">Your Point of Contact</div>
+          <div style="font-family:'Playfair Display',serif; font-size:22px; color:#fff; margin-bottom:2px;">Sahil Patidar</div>
+          <div style="font-size:13px; color:rgba(255,255,255,0.55);">Founder, ZäpMeals</div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:14px; flex:1; min-width:220px;">
+          <a href="tel:+919179056476" style="display:flex; align-items:center; gap:12px; text-decoration:none; color:#fff; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.15); border-radius:3px; padding:12px 18px; transition:background 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.14)'" onmouseout="this.style.background='rgba(255,255,255,0.07)'">
+            <span style="font-size:15px;">📞</span>
+            <span style="font-family:'DM Mono',monospace; font-size:14px;">+91 91790 56476</span>
+          </a>
+          <a href="/cdn-cgi/l/email-protection#67040f0f08090c0a02060b145627000a060e0b4904080a" style="display:flex; align-items:center; gap:12px; text-decoration:none; color:#fff; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.15); border-radius:3px; padding:12px 18px; transition:background 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.14)'" onmouseout="this.style.background='rgba(255,255,255,0.07)'">
+            <span style="font-size:15px;">✉️</span>
+            <span style="font-family:'DM Mono',monospace; font-size:14px;"><span class="__cf_email__" data-cfemail="cdaea5a5a2a3a6a0a8aca1befc8daaa0aca4a1e3aea2a0">[email&#160;protected]</span></span>
+          </a>
+          <a href="https://zapmeals.co.in/" target="_blank" style="display:flex; align-items:center; gap:12px; text-decoration:none; color:#fff; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.15); border-radius:3px; padding:12px 18px; transition:background 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.14)'" onmouseout="this.style.background='rgba(255,255,255,0.07)'">
+            <span style="font-size:15px;">🌐</span>
+            <span style="font-family:'DM Mono',monospace; font-size:14px;">zapmeals.co.in</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- PRIMARY BUTTONS -->
+      <div style="display:flex; flex-wrap:wrap; gap:16px;">
+        <a class="cta-btn" href="tel:+919179056476">📞 Call Sahil Now</a>
+        <a class="cta-ghost" href="/cdn-cgi/l/email-protection#7c1f141413121711191d100f4d3c1b111d1510521f1311">✉️ Email to Discuss</a>
+        <a class="cta-ghost" href="https://zapmeals.co.in/" target="_blank">🌐 Visit Website →</a>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<footer>
+  ZAP MEALS &nbsp;·&nbsp; SAHIL PATIDAR, FOUNDER &nbsp;·&nbsp;
+  <a href="https://zapmeals.co.in/" target="_blank" style="color:var(--brown); text-decoration:none;">zapmeals.co.in</a>
+  &nbsp;·&nbsp; CONFIDENTIAL B2B PITCH &nbsp;·&nbsp; 2025
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c
